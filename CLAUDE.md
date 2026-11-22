@@ -89,6 +89,11 @@ What works: break up block colour with real photos used as backgrounds or panels
 - `thank-you.html` fires GA4 `generate_lead` (`form_name: quote_request`, `service`) once per real submission (sessionStorage flag `hec-lead`), and only if cookies were accepted. No personal details are sent to Google. Henry marks `generate_lead` as a key event in GA4 and imports it into Google Ads.
 - The form note, footer and cookie banner link to the privacy notice in a new tab (so a half-filled form is not lost), with screen-reader text "(opens in a new tab)".
 
+## SEO
+- Structured data: a `HomeAndConstructionBusiness` JSON-LD block in the head of `index.html` (name, phone, email, Herne Bay address without street, areas served, the 8 services, Facebook/Instagram/Google Maps). Keep it in step with the contact details and services on the page.
+- Deliberately left out: opening hours (not known), price range, and review ratings (Google ignores self-published ratings for local businesses, and none may be invented).
+- Next SEO steps discussed: sitemap.xml and robots.txt, link-preview (Open Graph) tags, compressing the older .png photos, Google Search Console, and later separate pages per service/town.
+
 ## Getting quotes
 Big Call and WhatsApp buttons, plus a short quote form (posting to Formspree). On mobile, a sticky Call | WhatsApp bar at the bottom of the screen.
 
@@ -128,4 +133,4 @@ Still to do before launch:
 - Trust content to add once Henry provides it: insurance, years of experience, response time.
 - Google Maps listing: `https://maps.app.goo.gl/Q8pMAnLQJLYgzwhP6` ("See all reviews on Google" button under the reviews). A direct "Leave a review" link needs Henry's review link from Google Business Profile ("Ask for reviews" / "Share review form"); not added yet.
 - More photos: `roof-moss-before-after.png` is still used twice (hero and Moss removal card). The new .jpg photos are up to 900px; ask for full-resolution originals if a large hero image is needed. Not added yet (user has them): a first-person shot of a window being cleaned; Henry giving a thumbs up on a roof next to a chimney (suggested for About, user declined for now); a close-up of a foamed tiled roof being brushed.
-- Launch tasks: compress the older .png images (WebP/JPG), LocalBusiness structured data.
+- Launch tasks: compress the older .png images (WebP/JPG).
