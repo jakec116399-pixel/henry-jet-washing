@@ -92,7 +92,9 @@ What works: break up block colour with real photos used as backgrounds or panels
 ## SEO
 - Structured data: a `HomeAndConstructionBusiness` JSON-LD block in the head of `index.html` (name, phone, email, Herne Bay address without street, areas served, the 8 services, Facebook/Instagram/Google Maps). Keep it in step with the contact details and services on the page.
 - Deliberately left out: opening hours (not known), price range, and review ratings (Google ignores self-published ratings for local businesses, and none may be invented).
-- Next SEO steps discussed: sitemap.xml and robots.txt, link-preview (Open Graph) tags, compressing the older .png photos, Google Search Console, and later separate pages per service/town.
+- `sitemap.xml` lists only the home page (privacy and thank-you are noindex); update `<lastmod>` when the page changes meaningfully, and add any new pages. `robots.txt` allows everything and points to the sitemap. `index.html` has a canonical link to https://henryexteriorcleaning.com/.
+- Link previews: Open Graph + Twitter tags in the head of `index.html`, using `images/share.jpg` (1200x630, made from `henry-roof-cleaning-pole.jpg` with the logo, services and towns on a dark overlay).
+- Next SEO steps: compress the older .png photos, Google Search Console (verify, submit the sitemap), and later separate pages per service/town.
 
 ## Getting quotes
 Big Call and WhatsApp buttons, plus a short quote form (posting to Formspree). On mobile, a sticky Call | WhatsApp bar at the bottom of the screen.
@@ -116,6 +118,7 @@ All photos show Henry's real work. Never use stock photos of other people as if 
 | `driveway-before.jpg` / `driveway-after.jpg` | Block-paved driveway (car plate blurred): grey, then red and charcoal | Our Work pair |
 | `patio-red-before.jpg` / `patio-red-after.jpg` | Red patio slabs: black with lichen, then bright red | Our Work pair |
 | `patio-stone-before.jpg` / `patio-stone-after.jpg` | Cream patio slabs: green/brown staining, then clean | Our Work pair |
+| `share.jpg` | 1200x630 link-preview card: roof photo, logo, "Window, roof, gutter & driveway cleaning", towns, web address | Open Graph image only |
 | `gutter-before.jpg` / `gutter-cleared.jpg` | Gutter overgrown with grass, then Henry holding the weeds pulled out | Our Work pair ("Cleared" tag) |
 
 Notes:
