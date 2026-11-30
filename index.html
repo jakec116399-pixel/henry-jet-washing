@@ -553,55 +553,177 @@
           </div>
         </div>
 
+        <!-- Step-by-step quote form. Without JavaScript all four steps show at once and it posts straight to Formspree. -->
         <form class="quote-form" id="quote-form" action="https://formspree.io/f/mbgojynl" method="POST">
           <h3>Request a quote</h3>
 
-          <div class="form-row">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required>
+          <div class="step-progress" aria-hidden="true">
+            <p class="step-count">Step <span data-step-current>1</span> of 4</p>
+            <div class="step-bar"><span data-step-bar></span></div>
           </div>
 
-          <div class="form-grid">
-            <div class="form-row">
-              <label for="phone">Phone</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+          <fieldset class="form-step" data-step>
+            <legend tabindex="-1">What do you need a quote for?</legend>
+            <p class="step-hint">Choose as many as you like.</p>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="checkbox" name="service" value="Window cleaning">
+                <span class="choice-card">
+                  <svg class="choice-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/></svg>
+                  <span class="choice-text"><span class="choice-title">Window cleaning</span></span>
+                  <svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="service" value="Roof cleaning">
+                <span class="choice-card">
+                  <svg class="choice-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 4l10 8"/><path d="M5 10v10h14V10"/></svg>
+                  <span class="choice-text"><span class="choice-title">Roof cleaning</span></span>
+                  <svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="service" value="Moss removal">
+                <span class="choice-card">
+                  <svg class="choice-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-4-1-7-4-7-9 4 0 7 2 7 6 0-5 3-9 7-10 0 7-3 12-7 13z"/></svg>
+                  <span class="choice-text"><span class="choice-title">Moss removal</span></span>
+                  <svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="service" value="Pressure washing">
+                <span class="choice-card">
+                  <svg class="choice-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.2 4.2 5 6.8 5 9.3a5 5 0 0 1-10 0C7 9.8 8.8 7.2 12 3z"/><path d="M9.8 13.2a2.3 2.3 0 0 0 2.2 2.1"/></svg>
+                  <span class="choice-text"><span class="choice-title">Pressure washing</span><span class="choice-sub">Driveways, patios, decking</span></span>
+                  <svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="service" value="Render cleaning">
+                <span class="choice-card">
+                  <svg class="choice-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/></svg>
+                  <span class="choice-text"><span class="choice-title">Render cleaning</span></span>
+                  <svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="service" value="Gutter cleaning">
+                <span class="choice-card">
+                  <svg class="choice-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3.5A3.5 3.5 0 0 1 17.5 12h-11A3.5 3.5 0 0 1 3 8.5z"/><path d="M17 12v4"/><path d="M17 18.5c0 1-.6 1.8-1.4 1.8s-1.4-.8-1.4-1.8c0-1.1 1.4-2.5 1.4-2.5"/></svg>
+                  <span class="choice-text"><span class="choice-title">Gutter cleaning</span></span>
+                  <svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="service" value="Fascias &amp; soffits">
+                <span class="choice-card">
+                  <svg class="choice-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11.5L12 4l10 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
+                  <span class="choice-text"><span class="choice-title">Fascias &amp; soffits</span></span>
+                  <svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="checkbox" name="service" value="Roof repairs">
+                <span class="choice-card">
+                  <svg class="choice-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>
+                  <span class="choice-text"><span class="choice-title">Roof repairs</span></span>
+                  <svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </label>
             </div>
+            <p class="step-error" role="alert" hidden>Please choose at least one service.</p>
+            <div class="step-nav">
+              <span></span>
+              <button type="button" class="btn btn-primary" data-step-next>Next</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step>
+            <legend tabindex="-1">What type of property is it?</legend>
+            <div class="choice-grid choice-grid--2">
+              <label class="choice">
+                <input type="radio" name="property" value="Terraced" required>
+                <span class="choice-card choice-card--simple"><span class="choice-title">Terraced</span><svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="property" value="Semi-detached">
+                <span class="choice-card choice-card--simple"><span class="choice-title">Semi-detached</span><svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="property" value="Detached">
+                <span class="choice-card choice-card--simple"><span class="choice-title">Detached</span><svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="property" value="Bungalow">
+                <span class="choice-card choice-card--simple"><span class="choice-title">Bungalow</span><svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="property" value="Flat or other">
+                <span class="choice-card choice-card--simple"><span class="choice-title">Flat or other</span><svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              </label>
+            </div>
+            <div class="step-extra" data-show-for="Window cleaning" hidden>
+              <p class="step-subq">Window cleaning: one-off or regular?</p>
+              <div class="choice-grid choice-grid--2">
+              <label class="choice">
+                <input type="radio" name="window_frequency" value="Regular">
+                <span class="choice-card choice-card--simple"><span class="choice-title">Regular</span><svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="window_frequency" value="One-off">
+                <span class="choice-card choice-card--simple"><span class="choice-title">One-off</span><svg class="choice-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              </label>
+              </div>
+            </div>
+            <p class="step-error" role="alert" hidden>Please choose a property type.</p>
+            <div class="step-nav">
+              <button type="button" class="btn btn-secondary" data-step-back>Back</button>
+              <button type="button" class="btn btn-primary" data-step-next>Next</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step>
+            <legend tabindex="-1">Where is the property?</legend>
             <div class="form-row">
               <label for="postcode">Postcode or area</label>
               <input id="postcode" name="postcode" type="text" autocomplete="postal-code" required>
             </div>
-          </div>
+            <p class="step-error" role="alert" hidden>Please enter your postcode or area.</p>
+            <div class="step-nav">
+              <button type="button" class="btn btn-secondary" data-step-back>Back</button>
+              <button type="button" class="btn btn-primary" data-step-next>Next</button>
+            </div>
+          </fieldset>
 
-          <!-- Formspree uses the "email" field as the reply address, so Henry can just tap Reply -->
-          <div class="form-row">
-            <label for="email">Email <span class="optional">(optional)</span></label>
-            <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
-          </div>
+          <fieldset class="form-step" data-step>
+            <legend tabindex="-1">Your details</legend>
+            <div class="form-row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-row">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+            <!-- Formspree uses the "email" field as the reply address, so Henry can just tap Reply -->
+            <div class="form-row">
+              <label for="email">Email <span class="optional">(optional)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
+            </div>
+            <div class="form-row">
+              <label for="message">Anything else? <span class="optional">(optional)</span></label>
+              <textarea id="message" name="message" rows="3" placeholder="Size of the area, best time to call, etc."></textarea>
+            </div>
+            <p class="step-error" role="alert" hidden>Please add your name and phone number.</p>
 
-          <div class="form-row">
-            <label for="service">What needs cleaning?</label>
-            <select id="service" name="service">
-              <option>Window cleaning</option>
-              <option>Roof cleaning</option>
-              <option>Moss removal</option>
-              <option>Driveway / patio / decking</option>
-              <option>Render cleaning</option>
-              <option>Gutter cleaning</option>
-              <option>Fascias &amp; soffits</option>
-              <option>Roof repairs</option>
-              <option>Not sure / more than one</option>
-            </select>
-          </div>
+            <!-- Spam trap: hidden from people, bots fill it in -->
+            <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off">
+            <div class="step-nav">
+              <button type="button" class="btn btn-secondary" data-step-back>Back</button>
+              <button type="submit" class="btn btn-primary">Send request</button>
+            </div>
+          </fieldset>
 
-          <div class="form-row">
-            <label for="message">Anything else? <span class="optional">(optional)</span></label>
-            <textarea id="message" name="message" rows="4" placeholder="Size of the area, best time to call, etc."></textarea>
-          </div>
-
-          <!-- Spam trap: hidden from people, bots fill it in -->
-          <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off">
-
-          <button type="submit" class="btn btn-primary btn-block">Send my quote request</button>
           <p class="form-error" id="form-error" role="alert" hidden>Sorry, that didn't send. Please try again, or call or WhatsApp Henry on 07564 269192.</p>
           <p class="form-note">Your details are only used to reply to your quote request. See the <a href="privacy.html" target="_blank" rel="noopener">privacy notice<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
         </form>

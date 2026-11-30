@@ -127,31 +127,109 @@ if (cookieBanner) {
   });
 }
 
-// Quote form: send to Formspree in the background, then go to our own thank-you page.
-// Without JavaScript the form still posts straight to Formspree as before.
+// Quote form: four steps, one at a time. Sends to Formspree in the background, then goes
+// to our own thank-you page. Without JavaScript all steps show and it posts to Formspree.
 const quoteForm = document.querySelector("#quote-form");
 
 if (quoteForm) {
+  const steps = [...quoteForm.querySelectorAll("[data-step]")];
+  const stepCurrent = quoteForm.querySelector("[data-step-current]");
+  const stepBar = quoteForm.querySelector("[data-step-bar]");
+  const windowExtra = quoteForm.querySelector('[data-show-for="Window cleaning"]');
   const submitBtn = quoteForm.querySelector('button[type="submit"]');
   const errorMsg = document.querySelector("#form-error");
+  let current = 0;
+
+  quoteForm.classList.add("is-stepped");
+  quoteForm.noValidate = true;
+
+  const chosenServices = () =>
+    [...quoteForm.querySelectorAll('input[name="service"]:checked')].map((box) => box.value);
+
+  // Only ask "one-off or regular?" when window cleaning is ticked
+  const updateExtras = () => {
+    const show = chosenServices().includes("Window cleaning");
+    windowExtra.hidden = !show;
+    windowExtra.querySelectorAll("input").forEach((input) => {
+      input.disabled = !show;
+    });
+  };
+
+  const showStep = (index, moveFocus) => {
+    current = index;
+    steps.forEach((step, i) => step.classList.toggle("is-active", i === index));
+    stepCurrent.textContent = index + 1;
+    stepBar.style.width = `${((index + 1) / steps.length) * 100}%`;
+    if (moveFocus) {
+      const top = quoteForm.getBoundingClientRect().top;
+      if (top < 0) quoteForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      steps[index].querySelector("legend").focus({ preventScroll: true });
+    }
+  };
+
+  // Check the visible step before moving on
+  const stepIsValid = (step) => {
+    const error = step.querySelector(".step-error");
+    let ok = true;
+    if (step.querySelector('input[name="service"]')) {
+      ok = chosenServices().length > 0;
+    } else {
+      const firstBad = [...step.querySelectorAll("input, textarea")].find(
+        (field) => !field.disabled && !field.checkValidity()
+      );
+      ok = !firstBad;
+      if (firstBad && firstBad.type !== "radio") firstBad.focus();
+    }
+    error.hidden = ok;
+    return ok;
+  };
+
+  quoteForm.addEventListener("change", (event) => {
+    if (event.target.name === "service") updateExtras();
+    const error = steps[current].querySelector(".step-error");
+    if (!error.hidden) stepIsValid(steps[current]);
+  });
+
+  quoteForm.querySelectorAll("[data-step-next]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (stepIsValid(steps[current])) showStep(current + 1, true);
+    });
+  });
+
+  quoteForm.querySelectorAll("[data-step-back]").forEach((btn) => {
+    btn.addEventListener("click", () => showStep(current - 1, true));
+  });
 
   quoteForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    // Pressing Enter on an earlier step moves to the next step instead of sending
+    if (current < steps.length - 1) {
+      if (stepIsValid(steps[current])) showStep(current + 1, true);
+      return;
+    }
+    if (!stepIsValid(steps[current])) return;
+
     errorMsg.hidden = true;
     submitBtn.disabled = true;
     const label = submitBtn.textContent;
     submitBtn.textContent = "Sending…";
 
+    // Send the ticked services as one line, e.g. "Window cleaning, Gutter cleaning"
+    const services = chosenServices().join(", ");
+    const data = new FormData(quoteForm);
+    data.delete("service");
+    data.set("service", services);
+
     try {
       const response = await fetch(quoteForm.action, {
         method: "POST",
-        body: new FormData(quoteForm),
+        body: data,
         headers: { Accept: "application/json" },
       });
       if (!response.ok) throw new Error(`Formspree returned ${response.status}`);
       try {
         // Lets the thank-you page count the lead once, and only after a real submission
-        sessionStorage.setItem("hec-lead", quoteForm.service.value);
+        sessionStorage.setItem("hec-lead", services);
       } catch {
         // Storage blocked: the visitor still sees the thank-you page
       }
@@ -162,6 +240,9 @@ if (quoteForm) {
       submitBtn.textContent = label;
     }
   });
+
+  updateExtras();
+  showStep(0, false);
 }
 
 // Thank-you page: record a generate_lead event in Google Analytics (for Google Ads conversions).
