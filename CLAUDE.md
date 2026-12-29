@@ -79,7 +79,7 @@ What works: break up block colour with real photos used as backgrounds or panels
 - The dark overlay is only for photo backgrounds. The rest of the page stays light.
 - Font: Plus Jakarta Sans (Google Fonts).
 - No logo file yet. Use the text logo "★ Henry's Exterior Cleaning".
-- Browser tab icon: the gold logo star. `favicon.svg` (main), `favicon.ico` (16/32/48px fallback) and `apple-touch-icon.png` (180px, star on white, for phone home screens), linked in the head of every page.
+- Browser tab and Google icon: a plain yellow star (`#ffd400`, no outline), centred. The user chose it after trying gold gradients, a blue background and the logo wave in the icon (all looked amateur at that size). `favicon.svg` (main, transparent), `favicon.ico` (16/32/48px fallback), `favicon-192.png` (star on white, for Google search results, which crop it to a circle) and `apple-touch-icon.png` (180px, star on white, for phone home screens), linked in the head of every page.
 
 ## Analytics, cookies and privacy (live)
 - Google Analytics `G-SVM5MWSPHV`, loaded by `js/main.js` only after the visitor taps Accept on the cookie banner (UK PECR consent). Choice stored in localStorage (`hec-cookie-consent`); "Cookie settings" in the footer reopens the banner; Reject deletes `_ga` cookies.
