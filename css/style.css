@@ -1093,6 +1093,10 @@ h3 {
   outline-offset: -3px;
 }
 
+body.is-picking-services .mobile-bar {
+  display: none;
+}
+
 .multi-select-done {
   width: 100%;
   min-height: 44px;

@@ -157,6 +157,11 @@ if (quoteForm) {
     }
   };
 
+  // Hide the phone Call/WhatsApp bar while the list is open, so it can't cover the last options
+  serviceSelect.addEventListener("toggle", () => {
+    document.body.classList.toggle("is-picking-services", serviceSelect.open);
+  });
+
   serviceSelect.querySelector(".multi-select-done").addEventListener("click", closeServiceSelect);
   serviceSelect.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeServiceSelect();
