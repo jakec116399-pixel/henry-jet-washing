@@ -144,10 +144,18 @@ if (quoteForm) {
   const serviceSelect = document.querySelector("#service-select");
   const serviceValue = serviceSelect.querySelector(".multi-select-value");
 
+  const serviceMore = serviceSelect.querySelector(".multi-select-more");
+
+  // One or two choices: show their names. Three or more: the first name, then "+2 more" etc.
   const showChosen = () => {
     const chosen = chosenServices();
-    serviceValue.textContent = chosen.length ? chosen.join(", ") : serviceValue.dataset.placeholder;
+    const shown = chosen.length > 2 ? 1 : chosen.length;
+    serviceValue.textContent = chosen.length
+      ? chosen.slice(0, shown).join(", ")
+      : serviceValue.dataset.placeholder;
     serviceValue.classList.toggle("is-empty", !chosen.length);
+    serviceMore.hidden = chosen.length <= 2;
+    serviceMore.textContent = `+${chosen.length - shown} more`;
   };
 
   const closeServiceSelect = () => {

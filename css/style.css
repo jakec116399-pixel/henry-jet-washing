@@ -997,10 +997,28 @@ h3 {
   box-shadow: 0 0 0 3px var(--blue-tint);
 }
 
+.multi-select-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
 .multi-select-value {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* "+2 more" never gets cut off */
+.multi-select-more {
+  flex: none;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--blue-tint);
+  color: var(--blue);
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .multi-select-value.is-empty {
