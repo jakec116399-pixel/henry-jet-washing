@@ -40,7 +40,7 @@ Single-page website for a local exterior cleaning business in Kent, UK.
 - WhatsApp: same number (`https://wa.me/447564269192`)
 - Facebook: `https://www.facebook.com/profile.php?id=61558028941200`
 - Instagram: `https://www.instagram.com/henryexteriorcleaning/`
-- Quote form: Formspree, `https://formspree.io/f/mbgojynl` (emails go to the address on Henry's Formspree account). Four steps, one at a time (progress bar, Back/Next): 1) services as tap-to-choose boxes, more than one allowed (sent as one `service` line, e.g. "Window cleaning, Gutter cleaning"); 2) property type (`property`), plus `window_frequency` (Regular / One-off) only when window cleaning is chosen; 3) `postcode`; 4) name, phone, optional `email` (Formspree uses it as the reply address), optional `message`. Without JavaScript all steps show at once and post normally. No photo upload (not on Formspree's free plan). Final button: "Send request".
+- Quote form: Formspree, `https://formspree.io/f/mbgojynl` (emails go to the address on Henry's Formspree account). Fields: name, phone, postcode, optional email (named `email`, so Formspree uses it as the reply address), service, message
 - Domain: `henryexteriorcleaning.com` (GoDaddy DNS points to GitHub Pages; `CNAME` file in the repo root sets the custom domain)
 Phone and WhatsApp should be tap-to-call and tap-to-message on mobile.
 
