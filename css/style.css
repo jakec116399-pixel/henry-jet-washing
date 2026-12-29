@@ -952,35 +952,97 @@ h3 {
   box-shadow: 0 0 0 3px var(--blue-tint);
 }
 
-/* "What needs cleaning?" tap-to-choose boxes */
-.service-picks {
+/* "What needs cleaning?" dropdown that allows several choices */
+.service-select {
   border: 0;
   padding: 0;
-  margin: 0 0 1rem;
   min-width: 0;
 }
 
-.service-picks legend {
+.service-select legend {
   padding: 0;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
   font-weight: 600;
   font-size: 0.92rem;
   color: var(--heading);
 }
 
-.service-pick-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
+.multi-select {
+  position: relative;
 }
 
-.quote-form .service-pick {
+.multi-select summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #cfd6dd;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--heading);
+  cursor: pointer;
+  list-style: none;
+}
+
+.multi-select summary::-webkit-details-marker {
+  display: none;
+}
+
+.multi-select[open] summary,
+.multi-select summary:focus-visible {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-tint);
+}
+
+.multi-select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.multi-select-value.is-empty {
+  color: var(--text-muted);
+}
+
+.multi-select-chevron {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+
+.multi-select[open] .multi-select-chevron {
+  transform: rotate(180deg);
+}
+
+.multi-select-panel {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+
+.quote-form .multi-option {
   position: relative;
   display: block;
   margin: 0;
 }
 
-.quote-form .service-pick input {
+.quote-form .multi-option input {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -990,32 +1052,26 @@ h3 {
   opacity: 0;
 }
 
-.service-pick span {
+.multi-option span {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 48px;
-  height: 100%;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid #cfd6dd;
-  border-radius: var(--radius);
-  background: var(--white);
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.25;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  border-radius: 6px;
+  font-weight: 500;
   color: var(--heading);
   cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s;
 }
 
-.service-pick span:hover {
-  border-color: var(--blue-bright);
+.multi-option span:hover {
+  background: var(--surface);
 }
 
-.service-pick svg {
+.multi-option svg {
   flex: none;
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 1.15rem;
+  height: 1.15rem;
   padding: 0.12rem;
   border: 1.5px solid #cfd6dd;
   border-radius: 4px;
@@ -1026,20 +1082,21 @@ h3 {
   stroke-linejoin: round;
 }
 
-.service-pick input:checked + span {
-  border-color: var(--blue);
-  background: var(--blue-tint);
-}
-
-.service-pick input:checked + span svg {
+.multi-option input:checked + span svg {
   border-color: var(--blue);
   background: var(--blue);
   stroke: var(--white);
 }
 
-.service-pick input:focus-visible + span {
+.multi-option input:focus-visible + span {
   outline: 3px solid var(--blue-bright);
-  outline-offset: 2px;
+  outline-offset: -3px;
+}
+
+.multi-select-done {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0.35rem;
 }
 
 .form-hint-error {

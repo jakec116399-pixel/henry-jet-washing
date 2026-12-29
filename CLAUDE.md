@@ -40,7 +40,7 @@ Single-page website for a local exterior cleaning business in Kent, UK.
 - WhatsApp: same number (`https://wa.me/447564269192`)
 - Facebook: `https://www.facebook.com/profile.php?id=61558028941200`
 - Instagram: `https://www.instagram.com/henryexteriorcleaning/`
-- Quote form: Formspree, `https://formspree.io/f/mbgojynl` (emails go to the address on Henry's Formspree account). Fields: name, phone, postcode, optional email (named `email`, so Formspree uses it as the reply address), service, message. "What needs cleaning?" is tap-to-choose boxes (checkboxes), not a dropdown: more than one can be ticked, at least one is required, and they are sent as one `service` line. The user tried and rejected a step-by-step form; keep the single form
+- Quote form: Formspree, `https://formspree.io/f/mbgojynl` (emails go to the address on Henry's Formspree account). Fields: name, phone, postcode, optional email (named `email`, so Formspree uses it as the reply address), service, message. "What needs cleaning?" is a custom dropdown (`<details>` with checkboxes) in the site's style: it opens a short list under the field instead of the phone's full-screen picker, shows the chosen services in the field, and more than one can be ticked. The user found a grid of boxes too heavy, at least one is required, and they are sent as one `service` line. The user tried and rejected a step-by-step form; keep the single form
 - Domain: `henryexteriorcleaning.com` (GoDaddy DNS points to GitHub Pages; `CNAME` file in the repo root sets the custom domain)
 Phone and WhatsApp should be tap-to-call and tap-to-message on mobile.
 

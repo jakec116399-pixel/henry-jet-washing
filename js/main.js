@@ -139,9 +139,38 @@ if (quoteForm) {
   const chosenServices = () =>
     [...quoteForm.querySelectorAll('input[name="service"]:checked')].map((box) => box.value);
 
-  quoteForm.addEventListener("change", (event) => {
-    if (event.target.name === "service" && chosenServices().length) serviceError.hidden = true;
+  // "What needs cleaning?" dropdown: show the choices in the field, close on Done,
+  // on a tap outside it, or with Escape
+  const serviceSelect = document.querySelector("#service-select");
+  const serviceValue = serviceSelect.querySelector(".multi-select-value");
+
+  const showChosen = () => {
+    const chosen = chosenServices();
+    serviceValue.textContent = chosen.length ? chosen.join(", ") : serviceValue.dataset.placeholder;
+    serviceValue.classList.toggle("is-empty", !chosen.length);
+  };
+
+  const closeServiceSelect = () => {
+    if (serviceSelect.open) {
+      serviceSelect.open = false;
+      serviceSelect.querySelector("summary").focus();
+    }
+  };
+
+  serviceSelect.querySelector(".multi-select-done").addEventListener("click", closeServiceSelect);
+  serviceSelect.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeServiceSelect();
   });
+  document.addEventListener("click", (event) => {
+    if (serviceSelect.open && !serviceSelect.contains(event.target)) serviceSelect.open = false;
+  });
+
+  quoteForm.addEventListener("change", (event) => {
+    if (event.target.name !== "service") return;
+    showChosen();
+    if (chosenServices().length) serviceError.hidden = true;
+  });
+  showChosen();
 
   quoteForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -151,6 +180,7 @@ if (quoteForm) {
     const services = chosenServices().join(", ");
     if (!services) {
       serviceError.hidden = false;
+      serviceSelect.open = true;
       quoteForm.querySelector('input[name="service"]').focus();
       return;
     }
