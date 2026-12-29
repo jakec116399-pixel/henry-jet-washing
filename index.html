@@ -578,20 +578,50 @@
             <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
           </div>
 
-          <div class="form-row">
-            <label for="service">What needs cleaning?</label>
-            <select id="service" name="service">
-              <option>Window cleaning</option>
-              <option>Roof cleaning</option>
-              <option>Moss removal</option>
-              <option>Driveway / patio / decking</option>
-              <option>Render cleaning</option>
-              <option>Gutter cleaning</option>
-              <option>Fascias &amp; soffits</option>
-              <option>Roof repairs</option>
-              <option>Not sure / more than one</option>
-            </select>
-          </div>
+          <!-- Tap-to-choose boxes instead of a dropdown; more than one can be picked.
+               js/main.js sends the ticked ones as one line, e.g. "Window cleaning, Gutter cleaning". -->
+          <fieldset class="form-row service-picks">
+            <legend>What needs cleaning? <span class="optional">(choose any)</span></legend>
+            <div class="service-pick-grid">
+              <label class="service-pick">
+                <input type="checkbox" name="service" value="Window cleaning">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Window cleaning</span>
+              </label>
+              <label class="service-pick">
+                <input type="checkbox" name="service" value="Roof cleaning">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Roof cleaning</span>
+              </label>
+              <label class="service-pick">
+                <input type="checkbox" name="service" value="Moss removal">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Moss removal</span>
+              </label>
+              <label class="service-pick">
+                <input type="checkbox" name="service" value="Driveway / patio / decking">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Driveway / patio / decking</span>
+              </label>
+              <label class="service-pick">
+                <input type="checkbox" name="service" value="Render cleaning">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Render cleaning</span>
+              </label>
+              <label class="service-pick">
+                <input type="checkbox" name="service" value="Gutter cleaning">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gutter cleaning</span>
+              </label>
+              <label class="service-pick">
+                <input type="checkbox" name="service" value="Fascias &amp; soffits">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fascias &amp; soffits</span>
+              </label>
+              <label class="service-pick">
+                <input type="checkbox" name="service" value="Roof repairs">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Roof repairs</span>
+              </label>
+              <label class="service-pick">
+                <input type="checkbox" name="service" value="Not sure">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Not sure</span>
+              </label>
+            </div>
+            <p class="form-hint-error" id="service-error" role="alert" hidden>Please choose at least one.</p>
+          </fieldset>
 
           <div class="form-row">
             <label for="message">Anything else? <span class="optional">(optional)</span></label>

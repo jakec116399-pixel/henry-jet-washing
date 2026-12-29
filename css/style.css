@@ -952,6 +952,103 @@ h3 {
   box-shadow: 0 0 0 3px var(--blue-tint);
 }
 
+/* "What needs cleaning?" tap-to-choose boxes */
+.service-picks {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  min-width: 0;
+}
+
+.service-picks legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--heading);
+}
+
+.service-pick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.quote-form .service-pick {
+  position: relative;
+  display: block;
+  margin: 0;
+}
+
+.quote-form .service-pick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+}
+
+.service-pick span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 48px;
+  height: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #cfd6dd;
+  border-radius: var(--radius);
+  background: var(--white);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--heading);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.service-pick span:hover {
+  border-color: var(--blue-bright);
+}
+
+.service-pick svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0.12rem;
+  border: 1.5px solid #cfd6dd;
+  border-radius: 4px;
+  fill: none;
+  stroke: transparent;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.service-pick input:checked + span {
+  border-color: var(--blue);
+  background: var(--blue-tint);
+}
+
+.service-pick input:checked + span svg {
+  border-color: var(--blue);
+  background: var(--blue);
+  stroke: var(--white);
+}
+
+.service-pick input:focus-visible + span {
+  outline: 3px solid var(--blue-bright);
+  outline-offset: 2px;
+}
+
+.form-hint-error {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+
 .form-note {
   margin-top: 0.75rem;
   font-size: 0.85rem;

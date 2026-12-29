@@ -135,23 +135,43 @@ if (quoteForm) {
   const submitBtn = quoteForm.querySelector('button[type="submit"]');
   const errorMsg = document.querySelector("#form-error");
 
+  const serviceError = document.querySelector("#service-error");
+  const chosenServices = () =>
+    [...quoteForm.querySelectorAll('input[name="service"]:checked')].map((box) => box.value);
+
+  quoteForm.addEventListener("change", (event) => {
+    if (event.target.name === "service" && chosenServices().length) serviceError.hidden = true;
+  });
+
   quoteForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     errorMsg.hidden = true;
+
+    // At least one "What needs cleaning?" box must be ticked
+    const services = chosenServices().join(", ");
+    if (!services) {
+      serviceError.hidden = false;
+      quoteForm.querySelector('input[name="service"]').focus();
+      return;
+    }
     submitBtn.disabled = true;
     const label = submitBtn.textContent;
     submitBtn.textContent = "Sending…";
 
     try {
+      // Send the ticked services as one line, e.g. "Window cleaning, Gutter cleaning"
+      const data = new FormData(quoteForm);
+      data.delete("service");
+      data.set("service", services);
       const response = await fetch(quoteForm.action, {
         method: "POST",
-        body: new FormData(quoteForm),
+        body: data,
         headers: { Accept: "application/json" },
       });
       if (!response.ok) throw new Error(`Formspree returned ${response.status}`);
       try {
         // Lets the thank-you page count the lead once, and only after a real submission
-        sessionStorage.setItem("hec-lead", quoteForm.service.value);
+        sessionStorage.setItem("hec-lead", services);
       } catch {
         // Storage blocked: the visitor still sees the thank-you page
       }
